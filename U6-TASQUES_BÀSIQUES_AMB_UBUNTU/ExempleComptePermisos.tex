@@ -145,7 +145,9 @@
 
 En un taller de reparació, el tècnics han de guardar les fitxes de la
 faena que fan en una carpeta on el gerent podrà consultar-les però no
-modificar-les. \#\#\# Ordres
+modificar-les.
+
+\subsubsection{Ordres}\label{ordres}
 
 \begin{itemize}
 \tightlist
@@ -208,7 +210,7 @@ principal (un usuari pot estar en molts grups)
 
 \textbf{Ara ja tenim els comptes creats!!}
 
-\subsubsection{Pas 2. Creem la carpeta}\label{pas-2.-creem-la-carpeta}
+\subsubsection{Pas 2. Crear la carpeta}\label{pas-2.-crear-la-carpeta}
 
 ⚠ Una carpeta compartida entre usuaris \textbf{MAI s'ha de crear dins
 del perfil d'un usuari} /home/pep o (C:\users\pep, en Windows), per això
@@ -267,9 +269,9 @@ També podem comprovar-ho amb l'ordre \emph{stat}
 \end{Highlighting}
 \end{Shaded}
 
-\subsubsection{Pas 3. Canviem el propietari i grup principal de la
+\subsubsection{Pas 3. Canviar el propietari i grup principal de la
 carpeta
-(chown)}\label{pas-3.-canviem-el-propietari-i-grup-principal-de-la-carpeta-chown}
+(chown)}\label{pas-3.-canviar-el-propietari-i-grup-principal-de-la-carpeta-chown}
 
 Abans d'assignar permisos, hem de saber \textbf{a qui} anem a
 assignar-los. Ja hem vist que la carpeta és de l'usuari 0 (root) i té el
@@ -299,8 +301,8 @@ Comprovem el canvi amb el `ls -ld' i també amb `stat'
 \end{Highlighting}
 \end{Shaded}
 
-\subsubsection{Pas 4. Assignem permisos
-(chmod)}\label{pas-4.-assignem-permisos-chmod}
+\subsubsection{Pas 4. Assignar permisos a la carpeta
+(chmod)}\label{pas-4.-assignar-permisos-a-la-carpeta-chmod}
 
 Ara que la carpeta té el usuari i el grup adient, ja podem donar-los els
 permisos:
@@ -367,7 +369,8 @@ eliminar fitxers \\
 O & 0 & 000 & --- & No poden obrir ni entrar a la carpeta \\
 \end{longtable}
 
-\subsubsection{Pas 5. Comprovació.}\label{pas-5.-comprovaciuxf3.}
+\subsubsection{Pas 5. Comprovar el
+resultat}\label{pas-5.-comprovar-el-resultat}
 
 Per fer la prova podem iniciar sessions dels diferents usuaris amb
 \textbf{su/exit}
@@ -375,7 +378,7 @@ Per fer la prova podem iniciar sessions dels diferents usuaris amb
 \begin{figure}
 \centering
 \pandocbounded{\includegraphics[keepaspectratio]{png/gerenttecnics.png}}
-\caption{Comprovació}
+\caption{Figura 1: Comprovació}
 \end{figure}
 
 \end{document}

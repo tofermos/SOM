@@ -22,6 +22,7 @@ output:
 
 ## Problema
 En un taller de reparació, el tècnics han de guardar les fitxes de la faena que fan en una carpeta on el gerent podrà consultar-les però no modificar-les.
+
 ### Ordres 
 
 * useradd, groupadd, usermod, userdel
@@ -60,7 +61,7 @@ tomas@portatil:~$ sudo usermod tecnic1 -aG tecnics
 ```
 **Ara ja tenim els comptes creats!!**
 
-### Pas 2. Creem la carpeta 
+### Pas 2. Crear la carpeta 
 
 &#9888; Una carpeta compartida entre usuaris **MAI s'ha de crear dins del perfil d'un usuari** /home/pep o (C:\users\pep, en Windows), per això la creem en / o en /home
 
@@ -99,7 +100,7 @@ Modificació: 2026-11-28 12:44:21.589258121 +0100
   Naixement: 2026-11-28 12:44:21.589258121 +0100
 ```
 
-### Pas 3. Canviem el propietari i grup principal de la carpeta (chown)
+### Pas 3. Canviar el propietari i grup principal de la carpeta (chown)
 
 Abans d'assignar permisos, hem de saber **a qui** anem a assignar-los. Ja hem vist que la carpeta és de l'usuari 0 (root) i té el grup 0 (root) com grup principal: els hem de canviar als
 que necessitem.
@@ -123,7 +124,7 @@ Modificació: 2026-11-28 12:44:21.589258121 +0100
   Naixement: 2026-11-28 12:44:21.589258121 +0100
 ```
 
-### Pas 4. Assignem permisos (chmod)
+### Pas 4. Assignar permisos a la carpeta (chmod)
 
 Ara que la carpeta té el usuari i el grup adient, ja podem donar-los els permisos:
 
@@ -155,7 +156,8 @@ Modificació: 2026-11-28 12:44:21.589258121 +0100
 |G|7|111|rwx|Poden entrar a la carpeta vore, crear, modificar o eliminar fitxers|
 |O|0|000|---|No poden obrir ni entrar a la carpeta|
 
-### Pas 5. Comprovació.
+### Pas 5. Comprovar el resultat
+
 Per fer la prova podem iniciar sessions dels diferents usuaris amb **su/exit**
 
-![Comprovació](png/gerenttecnics.png)
+![Figura 1: Comprovació](png/gerenttecnics.png)

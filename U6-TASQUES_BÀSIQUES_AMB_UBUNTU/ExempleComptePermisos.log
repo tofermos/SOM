@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.3.19)  28 NOV 2026 14:06
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2025.3.19)  28 NOV 2026 20:31
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -430,8 +430,7 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 28
 ) (/home/tomas/.TinyTeX/texmf-dist/tex/latex/bookmark/bkm-dvipdfm.def
 File: bkm-dvipdfm.def 2023-12-10 v1.31 bookmark driver for dvipdfm (HO)
 \BKM@id=\count329
-))
-No file ExempleComptePermisos.aux.
+)) (./ExempleComptePermisos.aux)
 \openout1 = `ExempleComptePermisos.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 133.
@@ -713,9 +712,6 @@ LaTeX Font Info:    Encoding `OMX' has changed to `TU' for symbol font
 LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
 (Font)                  OMX/lmex/m/n --> TU/latinmodern-math.otf(3)/b/n on input line 133.
 Package hyperref Info: Link coloring OFF on input line 133.
-
-Package hyperref Warning: Rerun to get /PageLabels entry.
-
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
 (Font)              scaled to size 12.0pt on input line 135.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
@@ -745,8 +741,7 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 LaTeX Font Info:    Trying to load font information for U+msb on input line 135.
 (/home/tomas/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-)
-No file ExempleComptePermisos.toc.
+) (./ExempleComptePermisos.toc)
 \tf@toc=\write4
 \openout4 = `ExempleComptePermisos.toc'.
 
@@ -755,9 +750,11 @@ No file ExempleComptePermisos.toc.
 [1
 
 ]
+
+[2]
 Missing character: There is no ⚠ (U+26A0) in font [lmroman10-regular]:mapping=tex-text;!
 ! Undefined control sequence.
-l.214 ...perfil d'un usuari} /home/pep o (C:\users
+l.216 ...perfil d'un usuari} /home/pep o (C:\users
                                                   \pep, en Windows), per això
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -767,11 +764,11 @@ and I'll forget about whatever was undefined.
 
  
 Here is how much of TeX's memory you used:
- 18530 strings out of 475848
- 335936 string characters out of 5775002
- 889191 words of memory out of 5000000
- 41252 multiletter control sequences out of 15000+600000
+ 18536 strings out of 475848
+ 336116 string characters out of 5775002
+ 892138 words of memory out of 5000000
+ 41254 multiletter control sequences out of 15000+600000
  562411 words of font info for 67 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 90i,6n,114p,420b,338s stack positions out of 10000i,1000n,20000p,200000b,200000s
-Output written on ExempleComptePermisos.pdf (1 page).
+ 90i,6n,114p,420b,365s stack positions out of 10000i,1000n,20000p,200000b,200000s
+Output written on ExempleComptePermisos.pdf (2 pages).
