@@ -5,16 +5,16 @@ lang: "ca-ES"
 papersize: A4
 linestretch: 1.5
 output:
+  pdf_document:
+    toc: true
+    keep_tex: true
+    latex_engine: xelatex
   html_document:
     toc: true
     toc_float: true
     toc_depth: 3
     df_print: paged
     number_sections: false
-  pdf_document:
-    toc: true
-    keep_tex: true
-    latex_engine: xelatex
 ---
 
 \newpage
@@ -229,11 +229,41 @@ gr1:::
 gr2:!::enric
 ```
 
-## 4.2 Canvi d'usuari.
+## 4.2 Canvi d'usuari (su/exit)
 
 En l'emulador de terminal (o terminal en Debian sense GUI) podem canviar d'usuari **su**
 
 ![su usuari](png/su.png)
+
+Per tornar a la sessió anterior hem de fer **exit**
+
+### 4.2.1 Relació entre els processos dels dos usuaris
+
+```
+Sessió de tomas
+│
+└── bash (tomas)
+    │
+    └── su rosa
+        │
+        └── bash (rosa)
+            │
+            ├── ls
+            ├── nano
+            └── altres processos
+```
+### 4.2.2 Què comparteixen
+
+| Element | Comportament |
+|---|---|
+| Terminal | Comparteixen el mateix terminal. |
+| Shell | Cadascun té la seua shell. |
+| UID | Cadascun té el seu identificador d'usuari. |
+| Permisos | S'apliquen els de l'usuari actiu. |
+| Directori actual | Inicialment es manté el de tomas. |
+| Directori personal (`HOME`) | Passa a ser el de rosa. |
+| Processos | Hi ha una relació jeràrquica pare-fill. |
+| Sessió original | Continua existint mentre treballem com a rosa. |
 
 ## 4.3 Gestió des del GUI
 
