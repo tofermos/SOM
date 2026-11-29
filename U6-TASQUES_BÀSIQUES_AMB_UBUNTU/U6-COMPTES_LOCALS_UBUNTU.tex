@@ -1,12 +1,14 @@
 % Options for packages loaded elsewhere
 \PassOptionsToPackage{unicode}{hyperref}
 \PassOptionsToPackage{hyphens}{url}
-%
 \documentclass[
+  catalan,
   a4paper,
 ]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
-\usepackage{setspace}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T1]{fontenc}
@@ -27,6 +29,7 @@
   \usepackage[]{microtype}
   \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
 }{}
+\usepackage{setspace}
 \makeatletter
 \@ifundefined{KOMAClassName}{% if non-KOMA class
   \IfFileExists{parskip.sty}{%
@@ -37,8 +40,6 @@
 }{% if KOMA class
   \KOMAoptions{parskip=half}}
 \makeatother
-\usepackage{xcolor}
-\usepackage[margin=1in]{geometry}
 \usepackage{color}
 \usepackage{fancyvrb}
 \newcommand{\VerbBar}{|}
@@ -91,33 +92,30 @@
 \makesavenoteenv{longtable}
 \usepackage{graphicx}
 \makeatletter
-\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
-\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
-\makeatother
-% Scale images if necessary, so that they will not overflow the page
-% margins by default, and it is still possible to overwrite the defaults
-% using explicit options in \includegraphics[width, height, ...]{}
-\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
 % Set default figure placement to htbp
-\makeatletter
 \def\fps@figure{htbp}
 \makeatother
-\setlength{\emergencystretch}{3em} % prevent overfull lines
-\providecommand{\tightlist}{%
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
 \ifLuaTeX
 \usepackage[bidi=basic]{babel}
 \else
 \usepackage[bidi=default]{babel}
 \fi
-\babelprovide[main,import]{catalan}
 % get rid of language-specific shorthands (see #6817):
 \let\LanguageShortHands\languageshorthands
 \def\languageshorthands#1{}
-\ifLuaTeX
-  \usepackage{selnolig}  % disable illegal ligatures
-\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
@@ -176,19 +174,19 @@ Haurem de ser capaços de dominar:
   tots els grups.
 \item
   Un usuari pot fer canvis sobre la seua configuració, però no pot
-  canviar-se de grup si no es administrador (sudoer)
+  canviar-se de grup si no pertany al grup \emph{sudo}.
 \end{itemize}
 
-\begin{longtable}[]{@{}lllll@{}}
+\begin{longtable}[]{@{}llll@{}}
 \toprule\noalign{}
-PC & Grup & Usuari & Permisos & Carpeta \\
+Grup & Usuaris & Carpeta & Permisos \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-PC\_Mostrador & tornDia & Pere, Joana & /home/DirectoriAlbarans2024 &
-lectura \\
-& tornVesprada & Aitana, Vicent, Joana & & lectura i escriure \\
+tornDia & Pere, Joana & /home/DirectoriAlbarans2024 & lectura i
+execució \\
+tornVesprada & Aitana, Vicent, Joana & & lectura, execució i escriure \\
 \end{longtable}
 
 Sobre la carpeta \emph{/home/DirectoriAlbarans2024} els usuaris
@@ -224,7 +222,7 @@ un GID (major que 1000 també).
 
 \begin{figure}
 \centering
-\includegraphics{png/usuarisGUI1.png}
+\pandocbounded{\includegraphics[keepaspectratio]{png/usuarisGUI1.png}}
 \caption{Figura1:Usuario. Login}
 \end{figure}
 
@@ -248,43 +246,15 @@ En l'àmbit de màquines virtuals, tenim el \emph{vboxadd} que ens fa
 falta per poder usar ``carpetes compartides'' entre la MV i el PC
 amfitrió.
 
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2793}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3604}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3604}}@{}}
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Aspecte
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Compartició general
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Compartició en VirtualBox
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-\textbf{Connexió} & Utilitza xarxa (Samba, NFS, etc.). & No utilitza
-xarxa, connexió directa. \\
-\textbf{Requisits} & Configuració de xarxa i permisos. & Instal·lació de
-Guest Additions. \\
-\textbf{Disponibilitat} & Accessible des de qualsevol dispositiu
-autoritzat. & Només entre amfitrió i convidat. \\
-\textbf{Configuració} & Pot requerir coneixements avançats. & Bastant
-senzilla amb l'eina GUI de VirtualBox. \\
-\textbf{Seguretat} & Pot requerir encriptació o VPN. & Accés limitat al
-sistema amfitrió. \\
-\end{longtable}
-
 \begin{figure}
 \centering
-\includegraphics{png/usuarisGUI2.png}
+\pandocbounded{\includegraphics[keepaspectratio]{png/usuarisGUI2.png}}
 \caption{Figura2:Usuario. Grups}
 \end{figure}
 
 \begin{figure}
 \centering
-\includegraphics{png/usuarisGUI3.png}
+\pandocbounded{\includegraphics[keepaspectratio]{png/usuarisGUI3.png}}
 \caption{Figura3:Usuario. Directori de treball i shell}
 \end{figure}
 
@@ -526,9 +496,9 @@ locals.}\label{resum-fitxers-de-configuraciuxf3-dels-comptes-locals.}
 En el present curs (SOM) ens centrarem en els dos primers.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1549}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4859}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3592}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1549}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4859}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3592}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Fitxer}
@@ -569,9 +539,9 @@ En sistemes Ubuntu, els \textbf{UID} (User ID) i \textbf{GID} (Group ID)
 es divideixen en intervals segons els tipus de comptes.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2093}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1783}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.6124}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2093}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1783}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.6124}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Tipus de Compte}

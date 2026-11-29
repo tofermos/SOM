@@ -1,12 +1,14 @@
 % Options for packages loaded elsewhere
 \PassOptionsToPackage{unicode}{hyperref}
 \PassOptionsToPackage{hyphens}{url}
-%
 \documentclass[
+  catalan,
   a4paper,
 ]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
-\usepackage{setspace}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T1]{fontenc}
@@ -27,6 +29,7 @@
   \usepackage[]{microtype}
   \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
 }{}
+\usepackage{setspace}
 \makeatletter
 \@ifundefined{KOMAClassName}{% if non-KOMA class
   \IfFileExists{parskip.sty}{%
@@ -37,8 +40,6 @@
 }{% if KOMA class
   \KOMAoptions{parskip=half}}
 \makeatother
-\usepackage{xcolor}
-\usepackage[margin=1in]{geometry}
 \usepackage{color}
 \usepackage{fancyvrb}
 \newcommand{\VerbBar}{|}
@@ -79,47 +80,54 @@
 \newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
 \newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
 \newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
 \usepackage{graphicx}
 \makeatletter
-\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
-\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
-\makeatother
-% Scale images if necessary, so that they will not overflow the page
-% margins by default, and it is still possible to overwrite the defaults
-% using explicit options in \includegraphics[width, height, ...]{}
-\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
 % Set default figure placement to htbp
-\makeatletter
 \def\fps@figure{htbp}
 \makeatother
-\setlength{\emergencystretch}{3em} % prevent overfull lines
-\providecommand{\tightlist}{%
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
 \ifLuaTeX
 \usepackage[bidi=basic]{babel}
 \else
 \usepackage[bidi=default]{babel}
 \fi
-\babelprovide[main,import]{catalan}
 % get rid of language-specific shorthands (see #6817):
 \let\LanguageShortHands\languageshorthands
 \def\languageshorthands#1{}
-\ifLuaTeX
-  \usepackage{selnolig}  % disable illegal ligatures
-\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
 \hypersetup{
   pdftitle={U6. PERMISOS UGO I PROPIETAT},
-  pdfauthor={@tofermos 2024},
+  pdfauthor={@tofermos 2026},
   pdflang={ca-ES},
   hidelinks,
   pdfcreator={LaTeX via pandoc}}
 
 \title{U6. PERMISOS UGO I PROPIETAT}
-\author{@tofermos 2024}
+\author{@tofermos 2026}
 \date{}
 
 \begin{document}
@@ -133,40 +141,91 @@
 \newpage
 \renewcommand\tablename{Tabla}
 
-\section{1. Introducció}\label{introducciuxf3}
+\section{1. ELS PERMISOS}\label{els-permisos}
 
 Els permisos de fitxers i directoris són una part fonamental de la
 seguretat i la gestió del sistema en GNU/Linux. A través d'ells, es
 defineix qui pot \textbf{llegir, escriure o executar} determinats arxius
 o directoris.
 
+Este punt el desenvolupem en el tema següent, ací fem un avanç per
+entendre el perfil\ldots{} Només cal que entengueu que en una carpeta
+personal (perfil) no pot crear, borra ni modificar fitxers o subcarpetes
+qualsevol usuari.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Permís
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Sobre fitxer
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Sobre carpeta
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Lectura & Llegir fitxer & Llistar el contigut de carpeta \\
+Escriptura & Modificar o borrar el fitxer & Crear, modificar o eliminar
+fitxers dins de la carpeta \\
+Execució & Executar el fitxer (programa, ordre, script\ldots) & Entrar
+en la carpeta (obrir-la) \\
+\end{longtable}
+
+\textbf{En carpetes:} Observem la diferència entre llegir una carpeta
+(llistar el contingut (ls)) i executar-la (obrir-la, atravessar-la,
+entrar en ella (cd)). Normalment els dos permisos (rx) aniran junts EN
+CARPETES!! \textbf{En fitxers:} El permís d'execució el tindran pocs
+fitxers (programes, scripts i ordres) que son els que manipulen el
+fitxers de dades (els que no tenen x ) que són la majoria.
+
 Les ordres més importants són:
 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{\texttt{chmod}}: Modificar els permisos de fitxers i dels
-  directoris.
+  \textbf{\texttt{chown}}: Canviar usuari propietari (u) i grup
+  propietari (g) d'un fitxer o directori.
 \item
-  \textbf{\texttt{chown}}: Canviar el propietari i grup d'un fitxer o
-  directori.
+  \textbf{\texttt{chmod}}: Modificar els permisos de fitxers i dels
+  directoris al propietari (u), al grup (g) o a la resta d'usuaris (o).
 \end{itemize}
 
 \section{2. Visualització de
 permisos}\label{visualitzaciuxf3-de-permisos}
 
 Per veure els permisos d'un fitxer o directori, utilitzem el comandament
-\texttt{ls\ -l} o el \texttt{stat}:
+\texttt{ls\ -l} o el \texttt{stat}: El -ld és per vere el format llarg
+(-l) però sol del directori, no del contingut.
+
+A l'exemple veiem:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  El ls -ld sobre el directori
+\item
+  El ls -l sobre el contingut del directori
+\item
+  El ls -l sobre un fitxer
+\end{enumerate}
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\FunctionTok{ls} \AttributeTok{{-}l}\NormalTok{ fitxer.txt}
-\end{Highlighting}
-\end{Shaded}
-
-\begin{Shaded}
-\begin{Highlighting}[]
-\ExtensionTok{{-}rw{-}rw{-}r{-}{-}}\NormalTok{  2  tomas administradors   4096       16 d’oct.   29 12:51}
+\ExtensionTok{tomas@portatil:/$}\NormalTok{ ls }\AttributeTok{{-}ld}\NormalTok{ /home}
+\ExtensionTok{drwxr{-}xr{-}x}\NormalTok{ 7 root root 4096 de nov.  29 00:56 /home}
+\ExtensionTok{tomas@portatil:/$}\NormalTok{ ls }\AttributeTok{{-}l}\NormalTok{ /home}
+\ExtensionTok{total}\NormalTok{ 30}
+\ExtensionTok{{-}rwxr{-}xr{-}x}\NormalTok{  1 root  root    179 de febr. 21  2022 copiaincrementals1.sh}
+\ExtensionTok{drwxr{-}x{-}{-}{-}}\NormalTok{  2 rosa  rosa   4096 de nov.  29 00:06 rosa}
+\ExtensionTok{drwxr{-}xr{-}x}\NormalTok{ 71 tomas tomas 12288 de nov.  29 00:42 tomas}
+\ExtensionTok{tomas@portatil:/$}\NormalTok{ ls }\AttributeTok{{-}l}\NormalTok{ /home/copiaincrementals1.sh }
+\ExtensionTok{{-}rwxr{-}xr{-}x}\NormalTok{ 1 root root 179 de febr. 21  2022 /home/copiaincrementals1.sh}
 \end{Highlighting}
 \end{Shaded}
 
@@ -560,7 +619,7 @@ gestionar els permisos de fitxers i directoris de manera gràfica:
 
 \begin{figure}
 \centering
-\includegraphics{png/permisosGUIPCManFM-Qt.png}
+\pandocbounded{\includegraphics[keepaspectratio]{png/permisosGUIPCManFM-Qt.png}}
 \caption{\emph{Figura1: Permisos des del GUI (gestor PCManFM-Qt de
 Lubuntu)}}
 \end{figure}
@@ -579,7 +638,7 @@ touch\ldots{}''
 
 \begin{figure}
 \centering
-\includegraphics{png/LimitacioGUI.png}
+\pandocbounded{\includegraphics[keepaspectratio]{png/LimitacioGUI.png}}
 \caption{\emph{Figura2: Falta permisos per crear}}
 \end{figure}
 
@@ -587,7 +646,7 @@ Observem que des del CLI, \textbf{amb sudo}
 
 \begin{figure}
 \centering
-\includegraphics{png/NoLimitacio.png}
+\pandocbounded{\includegraphics[keepaspectratio]{png/NoLimitacio.png}}
 \caption{\emph{Figura3: Un usuari sudoer pot crear}}
 \end{figure}
 
@@ -596,14 +655,14 @@ grup assignat.
 
 \begin{figure}
 \centering
-\includegraphics{png/resultatCrearCLIenGUI.png}
+\pandocbounded{\includegraphics[keepaspectratio]{png/resultatCrearCLIenGUI.png}}
 \caption{\emph{Figura4: Resultat vist des del GUI (Explorador:
 PCManFM-Qt)}}
 \end{figure}
 
 \begin{figure}
 \centering
-\includegraphics{png/resultatCrearCLIenCLI.png}
+\pandocbounded{\includegraphics[keepaspectratio]{png/resultatCrearCLIenCLI.png}}
 \caption{\emph{Figura5: Resultat vist des del teminal}}
 \end{figure}
 
@@ -625,7 +684,7 @@ facilitats. Mireu a la imatge esta comparació entre:
 
 \begin{figure}
 \centering
-\includegraphics{png/permisosGUIComparativa.png}
+\pandocbounded{\includegraphics[keepaspectratio]{png/permisosGUIComparativa.png}}
 \caption{*Figura6:Comparativa entre gestors de fitxers (PCManFM-Qt i
 Thunar)}
 \end{figure}

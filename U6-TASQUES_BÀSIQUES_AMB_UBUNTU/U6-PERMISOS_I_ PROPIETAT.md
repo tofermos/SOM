@@ -1,6 +1,6 @@
 ---
 title: U6. PERMISOS UGO I PROPIETAT
-author: "@tofermos 2024"
+author: "@tofermos 2026"
 lang: "ca-ES"
 papersize: A4
 linestretch: 1.5
@@ -22,26 +22,49 @@ output:
 
 
 
-# 1. Introducció 
+# 1. ELS PERMISOS
+
 Els permisos de fitxers i directoris són una part fonamental de la seguretat i la gestió del sistema en GNU/Linux. A través d'ells, es defineix qui pot **llegir, escriure o executar** determinats arxius o directoris.
+
+Este punt el desenvolupem en el tema següent, ací fem un avanç per entendre el perfil... Només cal que entengueu que en una carpeta personal (perfil) no pot crear, borra ni modificar fitxers o subcarpetes qualsevol usuari.
+
+|Permís|Sobre fitxer|Sobre carpeta|
+|:--|:--|:--|
+|Lectura|Llegir fitxer|Llistar el contigut de carpeta|
+|Escriptura|Modificar o borrar el fitxer|Crear, modificar o eliminar fitxers dins de la carpeta|
+|Execució|Executar el fitxer (programa, ordre, script...)|Entrar en la carpeta (obrir-la)|
+
+**En carpetes:** Observem la diferència entre llegir una carpeta (llistar el contingut (ls)) i executar-la (obrir-la, atravessar-la, entrar en ella (cd)). Normalment els dos permisos (rx) aniran junts EN CARPETES!!
+**En fitxers:** El permís d'execució el tindran pocs fitxers (programes, scripts i ordres) que son els que manipulen el fitxers de dades (els que no tenen x ) que són la majoria.
 
 Les ordres més importants són:
 
-- **`chmod`**: Modificar els permisos de fitxers i dels directoris.
-- **`chown`**: Canviar el propietari i grup d’un fitxer o directori.
+- **`chown`**: Canviar usuari propietari (u) i grup propietari (g) d’un fitxer o directori.
+- **`chmod`**: Modificar els permisos de fitxers i dels directoris al propietari (u), al grup (g) o a la resta d'usuaris (o).
+
 
 # 2. Visualització de permisos
 
 Per veure els permisos d’un fitxer o directori, utilitzem el comandament `ls -l` o el `stat`:
+El -ld és per vere el format llarg (-l) però sol del directori, no del contingut. 
+
+A l'exemple veiem:
+
+1. El ls -ld sobre el directori
+2. El ls -l sobre el contingut del directori 
+3. El ls -l sobre un fitxer
 
 ```bash
-ls -l fitxer.txt
+tomas@portatil:/$ ls -ld /home
+drwxr-xr-x 7 root root 4096 de nov.  29 00:56 /home
+tomas@portatil:/$ ls -l /home
+total 30
+-rwxr-xr-x  1 root  root    179 de febr. 21  2022 copiaincrementals1.sh
+drwxr-x---  2 rosa  rosa   4096 de nov.  29 00:06 rosa
+drwxr-xr-x 71 tomas tomas 12288 de nov.  29 00:42 tomas
+tomas@portatil:/$ ls -l /home/copiaincrementals1.sh 
+-rwxr-xr-x 1 root root 179 de febr. 21  2022 /home/copiaincrementals1.sh
 ```
-
-```bash
--rw-rw-r--  2  tomas administradors   4096       16 d’oct.   29 12:51
-```
-
 
 ## Detall de l'eixida
 1. **Tipus de fitxer**: El primer caràcter indica si és un fitxer o un directori:
